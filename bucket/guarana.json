@@ -1,0 +1,64 @@
+{
+    "version": "20.1.0",
+    "description": "Open source Nintendo Switch 2 emulator (Lichii fork) tuned for integrated GPUs such as Intel Arc and AMD Radeon",
+    "homepage": "https://karimalsalah.github.io/guarana/",
+    "license": {
+        "identifier": "GPL-3.0-or-later",
+        "url": "https://github.com/karimalsalah/guarana/blob/main/LICENSE.txt"
+    },
+    "notes": [
+        "ATTENTION: Guarana ships no keys, firmware, games or system files. Use your own, dumped from hardware you own.",
+        "This is the portable emulator without the Guarana Setup launcher. Settings, saves and caches live in scoop\\persist\\guarana\\user.",
+        "Existing data in %APPDATA%\\lichii is copied there on first install and left in place.",
+        "Project and release notes: https://github.com/karimalsalah/guarana/releases"
+    ],
+    "suggest": {
+        "Microsoft Visual C++ Runtime 2022": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/karimalsalah/guarana/releases/download/v20.1.0/guarana-20.1.0-windows-x86_64-pgo.zip",
+            "hash": "89dac5ed5d8c4bc36bebd6a0dc3321465676794caf3cac6063f17dd0eaf99e7d"
+        }
+    },
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\user\")) {",
+        "   New-Item -Path \"$persist_dir\\user\" -ItemType Directory -Force | Out-Null",
+        "   if (Test-Path \"$env:APPDATA\\lichii\") {",
+        "       Write-Host \"Copying data from AppData...\" -ForegroundColor Yellow",
+        "       Copy-Item -Path \"$env:APPDATA\\lichii\\*\" -Destination \"$persist_dir\\user\" -Recurse",
+        "   }",
+        "}"
+    ],
+    "bin": [
+        [
+            "lichii.exe",
+            "guarana"
+        ],
+        [
+            "eden-cli.exe",
+            "guarana-cli"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "lichii.exe",
+            "Guarana"
+        ]
+    ],
+    "persist": "user",
+    "checkver": {
+        "github": "https://github.com/karimalsalah/guarana"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/karimalsalah/guarana/releases/download/v$version/guarana-$version-windows-x86_64-pgo.zip",
+                "hash": {
+                    "url": "https://github.com/karimalsalah/guarana/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "$sha256\\s+\\*?guarana-$version-windows-x86_64-pgo\\.zip"
+                }
+            }
+        }
+    }
+}
