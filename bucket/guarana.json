@@ -1,5 +1,5 @@
 {
-    "version": "20.1.0",
+    "version": "20.4.0",
     "description": "Open source Nintendo Switch 2 emulator (Lichii fork) tuned for integrated GPUs such as Intel Arc and AMD Radeon",
     "homepage": "https://karimalsalah.github.io/guarana/",
     "license": {
@@ -9,7 +9,7 @@
     "notes": [
         "ATTENTION: Guarana ships no keys, firmware, games or system files. Use your own, dumped from hardware you own.",
         "This is the portable emulator without the Guarana Setup launcher. Settings, saves and caches live in scoop\\persist\\guarana\\user.",
-        "Existing data in %APPDATA%\\lichii is copied there on first install and left in place.",
+        "On a first install, existing data in %APPDATA%\\guarana (or %APPDATA%\\lichii from before the rename) is copied there and left in place.",
         "Project and release notes: https://github.com/karimalsalah/guarana/releases"
     ],
     "suggest": {
@@ -17,32 +17,29 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/karimalsalah/guarana/releases/download/v20.1.0/guarana-20.1.0-windows-x86_64-pgo.zip",
-            "hash": "89dac5ed5d8c4bc36bebd6a0dc3321465676794caf3cac6063f17dd0eaf99e7d"
+            "url": "https://github.com/karimalsalah/guarana/releases/download/v20.4.0/guarana-20.4.0-windows-x86_64-pgo.zip",
+            "hash": "1b5dae05691a6ca207920e363a3c8da87d068339676ff3bb5fb8cb5f28c193ce"
         }
     },
     "pre_install": [
         "if (!(Test-Path \"$persist_dir\\user\")) {",
         "   New-Item -Path \"$persist_dir\\user\" -ItemType Directory -Force | Out-Null",
-        "   if (Test-Path \"$env:APPDATA\\lichii\") {",
-        "       Write-Host \"Copying data from AppData...\" -ForegroundColor Yellow",
-        "       Copy-Item -Path \"$env:APPDATA\\lichii\\*\" -Destination \"$persist_dir\\user\" -Recurse",
+        "   foreach ($old in \"$env:APPDATA\\guarana\", \"$env:APPDATA\\lichii\") {",
+        "       if (Test-Path $old) {",
+        "           Write-Host \"Copying data from $old...\" -ForegroundColor Yellow",
+        "           Copy-Item -Path \"$old\\*\" -Destination \"$persist_dir\\user\" -Recurse",
+        "           break",
+        "       }",
         "   }",
         "}"
     ],
     "bin": [
-        [
-            "lichii.exe",
-            "guarana"
-        ],
-        [
-            "eden-cli.exe",
-            "guarana-cli"
-        ]
+        "guarana.exe",
+        "guarana-cli.exe"
     ],
     "shortcuts": [
         [
-            "lichii.exe",
+            "guarana.exe",
             "Guarana"
         ]
     ],
