@@ -1,5 +1,5 @@
 {
-    "version": "20.4.0",
+    "version": "20.7.0",
     "description": "Open source Nintendo Switch 2 emulator (Lichii fork) tuned for integrated GPUs such as Intel Arc and AMD Radeon",
     "homepage": "https://karimalsalah.github.io/guarana/",
     "license": {
@@ -17,8 +17,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/karimalsalah/guarana/releases/download/v20.4.0/guarana-20.4.0-windows-x86_64-pgo.zip",
-            "hash": "1b5dae05691a6ca207920e363a3c8da87d068339676ff3bb5fb8cb5f28c193ce"
+            "url": "https://github.com/karimalsalah/guarana/releases/download/v20.7.0/guarana-20.7.0-windows-x86_64-pgo.zip",
+            "hash": "5ced57bd7101a94c976561be9dcf1a5bb81db973a8f39859d09693002252133f"
         }
     },
     "pre_install": [
