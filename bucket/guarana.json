@@ -1,24 +1,24 @@
 {
-    "version": "20.7.0",
+    "version": "20.7.2",
     "description": "Open source Nintendo Switch 2 emulator (Lichii fork) tuned for integrated GPUs such as Intel Arc and AMD Radeon",
-    "homepage": "https://karimalsalah.github.io/guarana/",
+    "homepage": "https://yousofalali.github.io/guarana/",
     "license": {
         "identifier": "GPL-3.0-or-later",
-        "url": "https://github.com/karimalsalah/guarana/blob/main/LICENSE.txt"
+        "url": "https://github.com/Yousofalali/guarana/blob/main/LICENSE.txt"
     },
     "notes": [
         "ATTENTION: Guarana ships no keys, firmware, games or system files. Use your own, dumped from hardware you own.",
         "This is the portable emulator without the Guarana Setup launcher. Settings, saves and caches live in scoop\\persist\\guarana\\user.",
         "On a first install, existing data in %APPDATA%\\guarana (or %APPDATA%\\lichii from before the rename) is copied there and left in place.",
-        "Project and release notes: https://github.com/karimalsalah/guarana/releases"
+        "Project and release notes: https://github.com/Yousofalali/guarana/releases"
     ],
     "suggest": {
         "Microsoft Visual C++ Runtime 2022": "extras/vcredist2022"
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/karimalsalah/guarana/releases/download/v20.7.0/guarana-20.7.0-windows-x86_64-pgo.zip",
-            "hash": "5ced57bd7101a94c976561be9dcf1a5bb81db973a8f39859d09693002252133f"
+            "url": "https://github.com/Yousofalali/guarana/releases/download/v20.7.2/guarana-20.7.2-windows-x86_64-pgo.zip",
+            "hash": "63fa2e4897908516c780be3d5a4b95ff08cc1a0b79909182024a1d7270dcd90d"
         }
     },
     "pre_install": [
@@ -45,14 +45,14 @@
     ],
     "persist": "user",
     "checkver": {
-        "github": "https://github.com/karimalsalah/guarana"
+        "github": "https://github.com/Yousofalali/guarana"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/karimalsalah/guarana/releases/download/v$version/guarana-$version-windows-x86_64-pgo.zip",
+                "url": "https://github.com/Yousofalali/guarana/releases/download/v$version/guarana-$version-windows-x86_64-pgo.zip",
                 "hash": {
-                    "url": "https://github.com/karimalsalah/guarana/releases/download/v$version/SHA256SUMS.txt",
+                    "url": "https://github.com/Yousofalali/guarana/releases/download/v$version/SHA256SUMS.txt",
                     "regex": "$sha256\\s+\\*?guarana-$version-windows-x86_64-pgo\\.zip"
                 }
             }
